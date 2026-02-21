@@ -1,0 +1,113 @@
+﻿@model IEnumerable<Mission06_Durfee.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h3 mb-0">Joel Hilton Movie Collection</h1>
+            <div class="text-muted small">Manage, edit, and delete movies in the collection.</div>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Add Movie
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="min-width: 220px;">Title</th>
+                        <th class="text-end" style="width: 90px;">Year</th>
+                        <th style="min-width: 180px;">Director</th>
+                        <th style="width: 90px;">Rating</th>
+                        <th style="width: 90px;" class="text-center">Edited</th>
+                        <th style="width: 120px;" class="text-center">Copied to Plex</th>
+                        <th style="min-width: 140px;">Category</th>
+                        <th style="width: 210px;" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.Title</td>
+
+                            <td class="text-end">@item.Year</td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.Director))
+                                {
+                                    @item.Director
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.Rating))
+                                {
+                                    <span class="badge bg-secondary">@item.Rating</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                @if (item.Edited == true)
+                                {
+                                    <span class="badge bg-success">Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark border">No</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                @if (item.CopiedToPlex == true)
+                                {
+                                    <span class="badge bg-success">Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark border">No</span>
+                                }
+                            </td>
+
+                            <td>
+                                @* Show CategoryName if navigation property is loaded *@
+                                @if (item.Category != null && !string.IsNullOrWhiteSpace(item.Category.CategoryName))
+                                {
+                                    @item.Category.CategoryName
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+
+                            <td class="text-end">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.MovieId" class="btn btn-sm btn-warning">Edit</a>
+                                    <a asp-action="Details" asp-route-id="@item.MovieId" class="btn btn-sm btn-info text-white">Details</a>
+                                    <a asp-action="Delete" asp-route-id="@item.MovieId" class="btn btn-sm btn-danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>

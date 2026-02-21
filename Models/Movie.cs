@@ -1,33 +1,35 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
-namespace Mission06_Durfee.Models
+namespace Mission06_Durfee.Models;
+
+public partial class Movie
 {
-    public class Movie
-    {
-        [Key]
-        [Required]
-        public int MovieId { get; set; }
+    public int MovieId { get; set; }
 
-        [Required]
-        public string Category { get; set; }
+    public int? CategoryId { get; set; }
 
-        [Required]
-        public string Title { get; set; }
+    [Required(ErrorMessage = "Title is required.")]
+    public string Title { get; set; } = string.Empty;
 
-        [Required]
-        public int Year { get; set; }
+    [Required(ErrorMessage = "Year is required.")]
+    [Range(1888, 3000, ErrorMessage = "Year must be 1888 or later.")]
+    public int Year { get; set; }
 
-        [Required]
-        public string Director { get; set; }
+    public string? Director { get; set; }
 
-        [Required]
-        public string Rating { get; set; }
+    public string? Rating { get; set; }
 
-        public bool? Edited { get; set; }
+    [Required(ErrorMessage = "Edited is required.")]
+    public bool? Edited { get; set; }
 
-        public string? LentTo { get; set; }
+    public string? LentTo { get; set; }
 
-        [StringLength(25)]
-        public string? Notes { get; set; }
-    }
+    [Required(ErrorMessage = "Copied To Plex is required.")]
+    public bool? CopiedToPlex { get; set; }
+
+    public string? Notes { get; set; }
+
+    public virtual Category? Category { get; set; }
 }

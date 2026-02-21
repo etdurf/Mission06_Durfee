@@ -111,6 +111,8 @@ ipch/
 *.cachefile
 *.VC.db
 *.VC.VC.opendb
+*.sqlite-wal
+*.sqlite-shm
 
 # Visual Studio profiler
 *.psess
